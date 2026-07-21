@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grafikkalender</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Grafikkalender</h1>
+      <span id="syncState" class="sync-state">Lokal gespeichert</span>
+    </div>
+
+    <div class="toolbar">
+      
+
+      <label>
+        Jahr
+        <select id="yearSelect"></select>
+      </label>
+
+      <button id="undoBtn" type="button" disabled>Rückgängig</button>
+      <button id="addBtn" type="button" class="primary">+ Neues Projekt</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="info-row">
+      <div class="calendar-hints">
+        <span>Anklicken zum Bearbeiten</span>
+        <span>Drag & Drop zum Verschieben</span>
+        <span>Unteren Griff zum Verlängern</span>
+      </div>
+    </section>
+
+    <section id="calendar" class="calendar" aria-label="Grafikkalender"></section>
+
+    <section class="project-legend-section" aria-label="Projektlegende und Filter">
+      <div class="project-legend-head">
+        <div>
+          <p class="legend-eyebrow">Projektfilter</p>
+          <h2>Legende</h2>
+        </div>
+        <div class="legend-actions">
+          <button id="selectAllProjectsBtn" type="button">Alle</button>
+          <button id="selectNoProjectsBtn" type="button">Keine</button>
+        </div>
+      </div>
+      <div id="projectLegend" class="project-legend"></div>
+    </section>
+
+  </main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <p class="eyebrow">Projekt</p>
+        <h2 id="drawerTitle">Neues Projekt</h2>
+      </div>
+      <button id="closeDrawerBtn" class="icon-button" type="button" aria-label="Schließen">×</button>
+    </div>
+
+    <form id="projectForm">
+      <input id="projectId" type="hidden">
+
+      <label>
+        Projektname
+        <input id="projectTitle" required maxlength="100">
+      </label>
+
+      <div class="form-grid">
+        <label>
+          Kürzel
+          <input id="projectShort" maxlength="18">
+        </label>
+
+        <label>
+          Farbe
+          <input id="projectColor" type="color" value="#1686a0">
+        </label>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          Start
+          <input id="projectStart" type="date" required>
+        </label>
+
+        <label>
+          Ende
+          <input id="projectEnd" type="date" required>
+        </label>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          Status
+          <select id="projectStatus">
+            <option value="geplant">Geplant</option>
+            <option value="in-arbeit">In Arbeit</option>
+            <option value="freigabe">Freigabe</option>
+            <option value="abgeschlossen">Abgeschlossen</option>
+          </select>
+        </label>
+
+        <label>
+          Verantwortlich
+          <input id="projectOwner" maxlength="60" placeholder="Name">
+        </label>
+      </div>
+
+      <label>
+        Kategorie
+        <input id="projectCategory" maxlength="60" placeholder="z. B. Magazin">
+      </label>
+
+      <label>
+        Notiz
+        <textarea id="projectNotes" rows="5" maxlength="500"></textarea>
+      </label>
+
+      <div class="drawer-actions">
+        <button id="deleteBtn" class="danger hidden" type="button">Löschen</button>
+        <span></span>
+        <button id="cancelBtn" type="button">Abbrechen</button>
+        <button class="primary" type="submit">Speichern</button>
+      </div>
+    </form>
+  </aside>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
